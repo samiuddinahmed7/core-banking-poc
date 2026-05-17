@@ -1,0 +1,18 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: system1-gateway
+
+app:
+  system2:
+    base-url: http://localhost:8082
+  routing:
+    # Comma-separated list of card BIN prefixes routable to System 2.
+    # SpEL split in RoutingService turns this into a List<String>.
+    supported-prefixes: "4"
+
+logging:
+  level:
+    com.bank.system1: INFO

@@ -1,0 +1,36 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: system2-core
+  datasource:
+    url: jdbc:h2:mem:corebank;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  security:
+    jwt:
+      secret: ZmFrZS1zZWNyZXQta2V5LWZvci1qd3QtaG1hYy1zaGEyNTYtcG9jLW9ubHktMzItYnl0ZXM=
+      expiration-ms: 3600000
+    card-encryption:
+      # 32 byte (256 bit) key base64 encoded. POC ONLY. Rotate in production.
+      key: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+
+logging:
+  level:
+    com.bank.system2: INFO
+    org.springframework.security: INFO
